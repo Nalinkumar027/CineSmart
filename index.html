@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CineSmart | Movie Booking</title>
+	<link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+	<header>
+		<h1 class="logo">Cine<span>Smart</span></h1>
+
+		<nav>
+			<a href="#top">Home</a>
+			<a href="#movies">Movies</a>
+			<a href="#theatres">Theatres</a>
+			<a href="#bookings">My Bookings</a>
+		</nav>
+
+		<button class="login-btn">Login</button>
+	</header>
+	<div class="discovery-bar">
+		<label class="city-picker" for="citySelect"><span>SHOWING IN</span><select id="citySelect" aria-label="Choose city"><option>Chennai</option><option>Coimbatore</option><option>Bengaluru</option><option>Hyderabad</option><option>Mumbai</option></select></label>
+		<label class="search-box"><span aria-hidden="true">⌕</span><input id="movieSearch" type="search" placeholder="Search movies, genres or languages" aria-label="Search movies"></label>
+	</div>
+
+	<main>
+		<section class="showtimes-page" id="showSelectionPage" hidden>
+			<button class="showtimes-back" id="backToMovies" type="button">&larr; Back to movies</button>
+			<p class="tagline">SHOWTIMES NEAR YOU</p>
+			<h2 id="showSelectionTitle">Choose a show</h2>
+			<p class="showtimes-subtitle" id="showSelectionSubtitle"></p>
+			<div class="show-date-strip" id="showDateOptions" aria-label="Choose a date"></div>
+			<div class="showtimes-legend"><span><i></i>Available</span><span><i class="filling"></i>Filling fast</span></div>
+			<div class="show-selection-list" id="showSelectionList"></div>
+		</section>
+		<div id="homeContent">
+		<section class="hero">
+			<div class="hero-content">
+				<p class="tagline">YOUR CINEMA EXPERIENCE STARTS HERE</p>
+
+				<h2>Discover Movies.<br>Book Your <span>Experience.</span></h2>
+
+				<p class="description">
+					Explore the latest movies, find your favourite shows
+					and book your seats with CineSmart.
+				</p>
+
+				<button class="explore-btn">Explore Movies</button>
+			</div>
+		</section>
+
+		<section class="movies-section" id="movies">
+			<div class="section-heading movie-heading"><div><p class="tagline">ON THE BIG SCREEN</p><h2 id="movieSectionTitle">Recommended Movies</h2></div><p id="movieResultCount">Explore what's playing near you.</p></div>
+			<div class="movie-controls">
+				<div class="filter-chips" id="genreFilters" aria-label="Filter movies by genre"></div>
+				<div class="movie-tabs" role="tablist" aria-label="Movie release status"><button class="active" type="button" data-status="now" role="tab" aria-selected="true">Now showing</button><button type="button" data-status="upcoming" role="tab" aria-selected="false">Coming soon</button></div>
+			</div>
+
+			<div class="movie-container" id="movieContainer">
+				<!-- Movie cards will be added using JavaScript -->
+			</div>
+		</section>
+
+		<section class="theatres-section" id="theatres">
+			<div class="section-heading">
+				<div>
+					<p class="tagline">NEARBY CINEMAS</p>
+					<h2>Popular Theatres</h2>
+				</div>
+				<label class="theatre-search"><span>⌕</span><input id="theatreSearch" type="search" placeholder="Find a cinema" aria-label="Search cinemas"></label>
+			</div>
+
+			<div class="theatre-container" id="theatreContainer">
+				<!-- Theatre cards will be added using JavaScript -->
+			</div>
+		</section>
+
+		<section class="bookings-section" id="bookings">
+			<div class="section-heading">
+				<div><p class="tagline">YOUR PLANS</p><h2>My Bookings</h2></div>
+				<p>Your saved tickets are available on this device.</p>
+			</div>
+			<div class="booking-list" id="bookingList"></div>
+		</section>
+		</div>
+	</main>
+
+	<div class="booking-overlay" id="bookingOverlay" aria-hidden="true">
+		<section class="booking-panel" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+			<button class="close-booking" id="closeBooking" type="button" aria-label="Close booking">&times;</button>
+			<p class="tagline">RESERVE YOUR SEATS</p>
+			<h2 id="bookingTitle">Book a movie</h2>
+			<p class="booking-subtitle" id="bookingSubtitle"></p>
+			<p class="demo-booking-note">Demo booking · no payment will be collected</p>
+			<div class="booking-fields">
+				<label for="showDate">Date</label><input type="date" id="showDate">
+				<label for="showTime">Showtime</label><select id="showTime"><option>12:30 PM</option><option>3:45 PM</option><option>7:00 PM</option><option>10:15 PM</option></select>
+			</div>
+			<div class="seat-heading"><strong>Select seats</strong><span id="seatHint">Choose up to 8</span></div>
+			<div class="screen-label">SCREEN</div>
+			<div class="seat-map" id="seatMap" aria-label="Seat selection"></div>
+			<div class="seat-legend"><span><i></i>Available</span><span><i class="selected"></i>Selected</span><span><i class="occupied"></i>Taken</span></div>
+			<div class="booking-total"><span id="selectedSummary">Select your seats</span><strong id="bookingTotal">₹0</strong></div>
+			<button class="login-submit confirm-booking" id="confirmBooking" type="button" disabled>Confirm booking</button>
+		</section>
+	</div>
+
+	<div class="login-overlay" id="loginOverlay" aria-hidden="true">
+		<section class="login-panel" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+			<button class="close-login" id="closeLogin" type="button" aria-label="Close login">&times;</button>
+
+			<div class="login-brand">
+				<p class="tagline">WELCOME TO CINESMART</p>
+				<h2 id="loginTitle">Sign in to your account</h2>
+				<p>Manage bookings, discover shows and enjoy a seamless cinema experience.</p>
+				<p class="demo-note">Demo sign-in only. Real accounts are not connected yet.</p>
+			</div>
+
+			<form class="login-form" id="loginForm">
+				<label for="email">Email address</label>
+				<input id="email" name="email" type="email" placeholder="name@example.com" required>
+
+				<label for="password">Password</label>
+				<div class="password-field">
+					<input id="password" name="password" type="password" placeholder="Enter your password" required>
+					<button class="toggle-password" id="togglePassword" type="button" aria-label="Show password">Show</button>
+				</div>
+
+				<div class="login-options">
+					<label class="remember-option">
+						<input type="checkbox" name="remember">
+						<span>Remember me</span>
+					</label>
+					<a href="#">Forgot password?</a>
+				</div>
+
+				<button class="login-submit" type="submit">Login</button>
+
+				<p class="signup-text">New to CineSmart? <a href="#">Create an account</a></p>
+			</form>
+		</section>
+	</div>
+
+	<script src="js/app.js"></script>
+</body>
+</html>
